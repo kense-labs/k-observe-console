@@ -1,6 +1,6 @@
 # k-observe-console
 
-K0835 · 彩色控制台输出 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0835 · 彩色控制台输出 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 彩色控制台日志输出器，按最小日志级别过滤事件并在 TTY/管道模式下切换 ANSI 级别着色，统计已输出与已过滤条数。
 
@@ -11,7 +11,7 @@ K0835 · 彩色控制台输出 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import observe_console;`：
 
 ```sh
-k add kense-labs/k-observe-console --version "^0.1.0"
+k add kense-labs/k-observe-console --version "^0.1.1"
 k lock
 k audit
 ```
