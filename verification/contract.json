@@ -1,0 +1,8 @@
+{
+  "scope": "彩色控制台日志输出器，按最小日志级别过滤事件并在 TTY/管道模式下切换 ANSI 级别着色，统计已输出与已过滤条数。",
+  "domain": "事件级别 0..5、最小阈值 0..4 与 TTY 开关共 48 组日志输出判定。",
+  "mutant": [
+    "    if level < sink.min_level {",
+    "    if level <= sink.min_level {"
+  ]
+}
