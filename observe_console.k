@@ -1,7 +1,7 @@
 namespace observe_console;
 
 import std;
-import .internal.core;
+import .internal.observe_console_core;
 
 struct ConsoleSink {
     min_level: i64  = 2,
@@ -39,7 +39,7 @@ fn write_console(sink: ConsoleSink&, level: i64, msg: const u8[:]) -> ConsoleOut
     var buf: u8[>..] = [];
     if sink.tty { buf.append("[C]"); }
     buf.append("[");
-    buf.append(core::level_tag(level));
+    buf.append(observe_console_core::level_tag(level));
     buf.append("] ");
     buf.append(msg);
     sink.written += 1;

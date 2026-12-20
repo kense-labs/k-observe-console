@@ -1,4 +1,4 @@
-namespace core;
+namespace observe_console_core;
 
 import std;
 
