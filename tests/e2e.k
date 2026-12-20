@@ -13,5 +13,13 @@ fn main() {
     let bad = observe_console::write_console(sink, 9, "x");
     assert(!bad.ok && bad.rc == 1);
     assert(observe_console::console_diagnostic(bad.rc) == "invalid_log_level");
+    assert(observe_console::console_diagnostic(2) == "empty_log_message");
+    assert(observe_console::console_diagnostic(99) == "unknown_error");
+    let e2 = observe_console::write_console(sink, 2, "");
+    assert(!e2.ok && e2.rc == 2);
+    let r3 = observe_console::write_console(sink, 3, "warn");
+    assert(r3.ok && r3.line[..] == "[C][WRN] warn");
+    let r4 = observe_console::write_console(sink, 4, "err");
+    assert(r4.ok && r4.line[..] == "[C][ERR] err");
     print("E2E OK");
 }
