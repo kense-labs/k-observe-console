@@ -18,14 +18,14 @@ struct ConsoleOut {
     line:    u8[..127] = "",
 }
 
-fn console_diagnostic(rc: i64) -> const u8[:] {
+inline fn console_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_log_level"; }
     if rc == 2 { return "empty_log_message"; }
     return "unknown_error";
 }
 
-fn write_console(sink: ConsoleSink&, level: i64, msg: const u8[:]) -> ConsoleOut {
+inline fn write_console(sink: ConsoleSink&, level: i64, msg: const u8[:]) -> ConsoleOut {
     if level < 0 || level > 4 || sink.min_level < 0 || sink.min_level > 4 {
         return ConsoleOut { ok: false, rc: 1, .. };
     }
